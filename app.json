@@ -1,0 +1,1 @@
+{"expo":{"name":"BatCar","slug":"batcar","version":"1.0.0","orientation":"portrait","android":{"package":"com.batcar.marketplace"},"plugins":["expo-secure-store",["expo-image-picker",{"photosPermission":"Choose a photo for your car listing.","cameraPermission":"Take a photo of your car.","microphonePermission":false}]]}}
