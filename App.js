@@ -46,9 +46,70 @@ function AuthScreen({ navigation, register = false }) {
   }
   return <Form><Text style={styles.logo}>Bat<Text style={{ color: yellow }}>Car</Text></Text><Text style={styles.heading}>{register ? 'Create account' : 'Welcome back'}</Text><Field label="Email" value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" /><Field label="Password" value={password} onChangeText={setPassword} secureTextEntry />{register && <Field label="Confirm password" value={confirm} onChangeText={setConfirm} secureTextEntry />}{!!error && <Text style={styles.error}>{error}</Text>}<Button title={busy ? 'Please wait...' : register ? 'Register' : 'Login'} disabled={busy} onPress={submit} /><Button secondary title={register ? 'Back to login' : 'Create an account'} onPress={() => navigation.navigate(register ? 'Login' : 'Register')} /></Form>;
 }
+
 function CarCard({ car, onPress }) {
-  return <Pressable onPress={onPress} style={styles.card}>{car.image_url ? <Image source={{ uri: car.image_url }} style={styles.photo} /> : <View style={[styles.photo, styles.center]}><Text style={styles.muted}>No photo</Text></View>}<View style={{ padding: 14 }}><Text style={styles.heading}>{car.brand} {car.model}</Text><Text style={styles.muted}>{car.year} · {car.fuel} · {car.transmission}</Text><Text style={styles.price}>{money(car.price)}</Text></View></Pressable>;
+  const [imageError, setImageError] = useState(false);
+
+  useEffect(() => {
+    setImageError(false);
+  }, [car.image_url]);
+
+  return (
+    <Pressable onPress={onPress} style={styles.card}>
+      {car.image_url && !imageError ? (
+        <Image
+          source={{ uri: car.image_url }}
+          style={styles.photo}
+          onError={() => setImageError(true)}
+        />
+      ) : (
+        <View style={[styles.photo, styles.center]}>
+          <Text style={styles.muted}>No photo available</Text>
+        </View>
+      )}
+
+      <View style={styles.carCardContent}>
+        <Text style={styles.carTitle}>
+          {car.brand} {car.model}
+        </Text>
+
+        <Text style={styles.price}>
+          {money(car.price)}
+        </Text>
+
+        <View style={styles.carSpecs}>
+          <Text style={styles.specItem}>
+            Year: {car.year}
+          </Text>
+
+          <Text style={styles.specItem}>
+            {Number(car.mileage).toLocaleString()} km
+          </Text>
+
+          <Text style={styles.specItem}>
+            {car.fuel}
+          </Text>
+
+          <Text style={styles.specItem}>
+            {car.transmission}
+          </Text>
+        </View>
+
+        {car.negotiable && (
+          <Text style={styles.negotiableText}>
+            Negotiable price
+          </Text>
+        )}
+
+        <View style={styles.cardFooter}>
+          <Text style={styles.label}>View details</Text>
+          <Text style={styles.arrowText}>›</Text>
+        </View>
+      </View>
+    </Pressable>
+  );
 }
+
 function CarList({ navigation, mode = 'catalog' }) {
   const session = useContext(Auth);
   const [cars, setCars] = useState([]);
@@ -494,5 +555,51 @@ const styles = StyleSheet.create({
     padding: 20,
     alignItems: 'center',
     marginTop: 20,
-  },
+  }, 
+  carCardContent: {
+  padding: 14,
+},
+
+carTitle: {
+  color: '#ffffff',
+  fontSize: 21,
+  fontWeight: '600',
+},
+
+carSpecs: {
+  flexDirection: 'row',
+  flexWrap: 'wrap',
+  justifyContent: 'space-between',
+  marginVertical: 8,
+},
+
+specItem: {
+  width: '48%',
+  backgroundColor: '#292e38',
+  color: '#e5e7eb',
+  padding: 10,
+  borderRadius: 6,
+  marginBottom: 8,
+  fontSize: 13,
+},
+
+negotiableText: {
+  color: yellow,
+  fontSize: 13,
+  marginBottom: 10,
+},
+
+cardFooter: {
+  flexDirection: 'row',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+  borderTopWidth: 1,
+  borderTopColor: '#353b45',
+  paddingTop: 10,
+},
+
+arrowText: {
+  color: yellow,
+  fontSize: 26,
+},
 });
