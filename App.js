@@ -1,3 +1,4 @@
+import { Ionicons } from '@expo/vector-icons';
 import React, { useEffect, useState, createContext, useContext, useCallback } from 'react';
 import { View, Text, TextInput, Pressable, StyleSheet, FlatList, Image, ActivityIndicator, Alert, Switch, ScrollView, KeyboardAvoidingView, Platform, AppState, Linking } from 'react-native';
 import { NavigationContainer, DarkTheme, useFocusEffect } from '@react-navigation/native';
@@ -511,9 +512,69 @@ const CatalogStack = () => <BrowseStack />;
 function ProfileStack() {
   return <Stack.Navigator><Stack.Screen name="Account" component={Profile} /><Stack.Screen name="MyListings" component={Mine} /><Stack.Screen name="Favourites" component={Favourites} /><Stack.Screen name="Details" component={Details} /><Stack.Screen name="Edit" component={Edit} /></Stack.Navigator>;
 }
+
 function MainTabs() {
-  return <Tabs.Navigator screenOptions={{ headerShown: false, tabBarActiveTintColor: yellow }}><Tabs.Screen name="Home" component={HomeStack} /><Tabs.Screen name="Catalog" component={CatalogStack} /><Tabs.Screen name="Add Car" component={CarForm} options={{ headerShown: true }} /><Tabs.Screen name="Profile" component={ProfileStack} /></Tabs.Navigator>;
+  return (
+    <Tabs.Navigator
+      screenOptions={({ route }) => ({
+        headerShown: false,
+        tabBarActiveTintColor: yellow,
+        tabBarInactiveTintColor: '#aab2bf',
+
+        tabBarIcon: ({ focused, color, size }) => {
+          let iconName;
+
+          switch (route.name) {
+            case 'Home':
+              iconName = focused ? 'home' : 'home-outline';
+              break;
+
+            case 'Catalog':
+              iconName = focused ? 'car-sport' : 'car-sport-outline';
+              break;
+
+            case 'Add Car':
+              iconName = focused ? 'add-circle' : 'add-circle-outline';
+              break;
+
+            case 'Profile':
+              iconName = focused ? 'person' : 'person-outline';
+              break;
+
+            default:
+              iconName = 'ellipse-outline';
+          }
+
+          return (
+            <Ionicons
+              name={iconName}
+              size={size}
+              color={color}
+            />
+          );
+        },
+
+        tabBarLabelStyle: {
+          fontSize: 12,
+          fontWeight: '500',
+        },
+      })}
+    >
+      <Tabs.Screen name="Home" component={HomeStack} />
+
+      <Tabs.Screen name="Catalog" component={CatalogStack} />
+
+      <Tabs.Screen
+        name="Add Car"
+        component={CarForm}
+        options={{ headerShown: true }}
+      />
+
+      <Tabs.Screen name="Profile" component={ProfileStack} />
+    </Tabs.Navigator>
+  );
 }
+
 export default function App() {
   const [session, setSession] = useState(null);
   const [ready, setReady] = useState(false);
