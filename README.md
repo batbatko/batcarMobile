@@ -28,6 +28,19 @@ React Native, Expo, JavaScript, React Navigation, Supabase Auth, PostgreSQL, Sup
 
 Install Node.js and create a Supabase project. Run `schema.sql` once in its SQL editor. Copy `.env.example` to `.env` and enter your project URL and publishable key (never a service role key). Enable email/password authentication. If email confirmation is enabled, users must confirm before logging in.
 
+
+### Environment Configuration
+
+Copy `.env.example` to a new file named `.env`.
+
+The example file already contains the Supabase project URL
+and public publishable key required to run BatCar.
+
+The publishable key is intended for client-side use.
+Database access is protected by Supabase Authentication
+and Row Level Security (RLS) policies.
+
+
 ```bash
 npm install
 npx expo install --fix
