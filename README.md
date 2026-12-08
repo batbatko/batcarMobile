@@ -4,6 +4,8 @@ A mobile marketplace for buying and selling cars.
 
 ## Download Android APK
 
+[![Download APK](https://img.shields.io/badge/Download-Android_APK-green?logo=android)](https://github.com/batbatko/batcarMobile/releases/download/v1.0.0/BatCar-v1.0.0.apk)
+
 [Download BatCar for Android](https://github.com/batbatko/batcarMobile/releases/download/v1.0.0/BatCar-v1.0.0.apk)
 
 ## Features
