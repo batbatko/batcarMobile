@@ -2,7 +2,26 @@
 
 A mobile marketplace for buying and selling cars.
 
-**Android APK:** Pending build. Replace this line with the real public APK download link before submission.
+## Download Android APK
+
+[Download BatCar for Android](YOUR_APK_DOWNLOAD_LINK)
+
+## Features
+
+- Registration, login, logout and persistent sessions
+- Protected navigation with nested stacks and bottom tabs
+- Vehicle catalog with search, fuel and transmission filters
+- Maximum price and minimum year filters, sorting and filter reset
+- Matching vehicle counter and pull-to-refresh
+- Create, edit and delete owned vehicle listings
+- Save and remove favourites
+- Camera and gallery photo selection with Supabase Storage uploads
+- Vehicle cards with image fallback and detailed specifications
+- Form validation, loading, error and empty states
+
+## Technologies
+
+React Native, Expo, JavaScript, React Navigation, Supabase Auth, PostgreSQL, Supabase Storage, Expo SecureStore, Expo ImagePicker and React Native Picker.
 
 ## Installation
 
@@ -31,7 +50,7 @@ Supabase restores the session on startup and emits an authentication event. A va
 The root conditionally renders the auth stack or the four main tabs. Home, Catalog and Profile contain nested native stacks. Details and Edit receive a car ID. Profile also opens My Listings and Favourites.
 
 ### 5. List → Details Flow
-The catalog fetches cars from Supabase and supports text search, fuel filtering and pull-to-refresh. Tapping a card passes its ID to Details, which fetches the individual listing.
+The catalog fetches cars from Supabase and displays them using FlatList and reusable vehicle cards. Users can search by brand or model and filter by fuel, transmission, maximum price and minimum year. Listings can be sorted by price, manufacturing year or creation date. The catalog displays the matching vehicle count and allows filters to be reset. Pull-to-refresh reloads listings from the database. Tapping a card passes its ID through route parameters to Details, which fetches the individual listing.
 
 ### 6. Data Source & Backend
 Real Supabase backend: PostgreSQL, Auth and Storage. Cars and favourites are fetched over the network. Photos are uploaded to the car-photos bucket.
@@ -43,7 +62,22 @@ Read: fetch lists and individual cars. Create: submit Add Car. Update: owner ope
 Forms use controlled inputs, a fuel/transmission picker and a negotiable-price switch. KeyboardAvoidingView, scrollable content, safe area and status bar are used.
 
 ### 9. List all forms in the application
-Login, Register, Add Car, Edit Car and catalog search/filter. Email must have a valid format; password is required and at least six characters; confirmation must match. Brand and model are required; year must be four digits within range; price must be positive; mileage must be a nonnegative integer; description must have at least ten characters; phone must match the supported phone format.
+Forms: Login, Register, Add Car, Edit Car and catalog search/filter.
+
+Validation rules:
+
+- Email: valid email format.
+- Password: required, minimum six characters.
+- Confirm password: must match the password.
+- Brand: 2–40 characters after trimming.
+- Model: 1–50 characters after trimming.
+- Year: four digits, from 1900 to the next calendar year.
+- Price: positive, up to €10,000,000, with at most two decimal places.
+- Mileage: integer from 0 to 2,000,000 km.
+- Description: 10–1000 characters after trimming.
+- Phone: 7–15 digits with an optional leading plus sign; spaces, parentheses and hyphens are ignored during validation.
+
+Validation errors are displayed in the form and cleared when a vehicle field is corrected. The save button is disabled during submission.
 
 ### 10. Native Device Features
 Expo ImagePicker requests camera or gallery permission and lets sellers take or select a vehicle photo. The selected image is previewed and uploaded to Supabase Storage when saving. The resulting URL is stored in the listing and displayed in the catalog and details.
@@ -55,7 +89,7 @@ Expo ImagePicker requests camera or gallery permission and lets sellers take or 
 4. Open My Listings, edit or delete a listing, then log out.
 
 ### 12. Error & Edge Case Handling
-Authentication and validation errors are displayed in forms. Lists and details show loading, error and empty states. Users can retry failed reads. Permission denial and photo errors display alerts. Deletion requires confirmation. Database policies restrict mutations to owners.
+Authentication and validation errors are displayed in forms. Lists and details show loading, error and empty states. Users can retry failed reads. Vehicle cards show a fallback when a photo is missing or fails to load. The catalog provides a reset option when no vehicles match the selected filters. Permission denial and photo errors display alerts. Deletion requires confirmation. Database policies restrict mutations to owners.
 
 ## Manual verification before submission
 - Register two accounts; confirm email if enabled; log in and restart the app.
@@ -66,4 +100,4 @@ Authentication and validation errors are displayed in forms. Lists and details s
 - Verify keyboard does not cover inputs on Android and install the built APK on a real device.
 - Confirm public repository, at least five genuine meaningful commits across three different days, working APK link and README.
 
-Known limitations: listing photos are publicly readable by URL; phone numbers are visible to signed-in members. Replaced/deleted listing photos are not automatically removed from storage. This source has not been run against a live Supabase project or tested on Android yet.
+Known limitations: listing photos are publicly readable by URL; phone numbers are visible to signed-in members. Replaced/deleted listing photos are not automatically removed from storage.
